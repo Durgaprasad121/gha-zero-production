@@ -1,0 +1,27 @@
+name: Manual Workflow
+on: 
+  workflow_dispatch: 
+    inputs:
+      deployment_target:
+        description: "Choose environment"
+        required: true
+        type: choice
+        options:
+          - stage
+          - prod
+permissions: 
+  contents: read
+env:
+  Env: Global_APP
+concurrency:
+  group: ci-${{github.ref}}
+jobs:
+  sample_pipeline:
+    env:
+      Env: local_app
+    runs-on: ubuntu-latest
+    steps:
+      - name: manual workflow runs
+        run: echo "checking $Env"
+      
+    
