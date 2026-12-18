@@ -5,11 +5,11 @@ jobs:
   demo:
    runs-on: ubuntu-slim
    steps:
-     - name: show event and branch
-       run: |
-           echo "Event:${{github.event_name}}"
-           echo "Branch:${{github.ref_name}}"
-           echo "Actor:${{github.actor}}"
-            - name: Run only on main
-                if: "${{github.ref =='refs/heads/main'}}"
-                run: echo "Main branch detected"
+      - name: Show event and branch
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Actor: ${{ github.actor }}"
+      - name: Run only on main
+        if: github.ref == 'refs/heads/main'
+        run: echo "Main branch detected"
