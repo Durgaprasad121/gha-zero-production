@@ -24,5 +24,11 @@ jobs:
          echo "Repository: ${{github.repository}}"
          echo "Branch: ${{github.ref_name}}"
          echo "APP: $APP_NAME"
-  
+     - name: use repo variable
+       env:
+         DEPLOTY_REGION: ${{vars.DEPLOTY_REGION}}
+       run: 'echo "Region: $DEPLOTY_REGION"'
+     - name: check secrect safty
+       env:
+         
    
